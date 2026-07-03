@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Petición</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Plataforma de Orientación y Peticiones Ciudadanas</h1>
+    <p>Genera un borrador de derecho de petición. No uses datos personales reales.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Formulario de petición - Borrador pedagógico</h2>
+      <p>Advertencia: Este formulario genera un borrador editable. No radica documentos automáticamente.</p>
+
+      <label for="ciudad">Ciudad:</label>
+      <input type="text" id="ciudad" placeholder="Ejemplo: Bogotá">
+
+      <label for="entidad">Entidad destinataria:</label>
+      <input type="text" id="entidad" placeholder="Ejemplo: Alcaldía Municipal">
+
+      <label for="asunto">Asunto:</label>
+      <input type="text" id="asunto" placeholder="Ejemplo: Solicitud de información pública">
+
+      <label for="hechos">Hechos o contexto:</label>
+      <textarea id="hechos" rows="5" placeholder="Describe los hechos de forma clara y respetuosa."></textarea>
+
+      <label for="solicitud">Solicitud concreta:</label>
+      <textarea id="solicitud" rows="3" placeholder="Indica qué solicitas de manera específica."></textarea>
+
+      <label for="correo">Correo para notificación:</label>
+      <input type="email" id="correo" placeholder="correo@ejemplo.com">
+
+      <button type="button" id="btnGenerar">Generar borrador</button>
+      <p id="mensajeBorrador"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Programadores para la Paz - Módulo 5</p>
+  </footer>
+
+  <script>
+    document.getElementById("btnGenerar").addEventListener("click", function() {
+      const ciudad = document.getElementById("ciudad").value.trim();
+      const entidad = document.getElementById("entidad").value.trim();
+      const asunto = document.getElementById("asunto").value.trim();
+
+      if (!ciudad || !entidad || !asunto) {
+        document.getElementById("mensajeBorrador").textContent = "Completa ciudad, entidad y asunto para continuar.";
+        return;
+      }
+
+      document.getElementById("mensajeBorrador").textContent = "Borrador preparado. Próxima clase: integración con n8n y Google Docs.";
+    });
+  </script>
+</body>
+</html>
