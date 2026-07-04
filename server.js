@@ -13,6 +13,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
+const peticionesRoutes = require("./src/routes/peticiones.routes");
+app.use("/api/peticiones", peticionesRoutes);
+
 app.get("/", (req, res) => {
   res.send("<h1>" + APP_NAME + "</h1><p>Proyecto final - Modulo 5</p><p>Estado: aplicacion base activa</p><ul><li><a href='/estado'>Ver estado</a></li></ul>");
 });

@@ -1,61 +1,91 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Formulario de Petición</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Derecho de Petición</title>
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Plataforma de Orientación y Peticiones Ciudadanas</h1>
-    <p>Genera un borrador de derecho de petición. No uses datos personales reales.</p>
-  </header>
-
   <main>
+    <h1>Generador de Derecho de Petición</h1>
+    <p class="aviso">Este sistema genera un borrador editable de apoyo pedagógico. Debe ser revisado antes de presentarse ante cualquier autoridad.</p>
+    <p class="aviso">En clase use datos simulados. No incluya documentos reales, datos sensibles ni acusaciones sin soporte.</p>
+
     <section>
-      <h2>Formulario de petición - Borrador pedagógico</h2>
-      <p>Advertencia: Este formulario genera un borrador editable. No radica documentos automáticamente.</p>
+      <h2>Formulario de solicitud</h2>
+      <form id="formPeticion">
+        <label for="ciudad">Ciudad</label>
+        <input id="ciudad" name="ciudad" type="text" value="Bogotá D.C." required />
 
-      <label for="ciudad">Ciudad:</label>
-      <input type="text" id="ciudad" placeholder="Ejemplo: Bogotá">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required />
 
-      <label for="entidad">Entidad destinataria:</label>
-      <input type="text" id="entidad" placeholder="Ejemplo: Alcaldía Municipal">
+        <label for="entidad">Entidad destinataria</label>
+        <input id="entidad" name="entidad" type="text" placeholder="Ejemplo: Secretaría de..." required />
 
-      <label for="asunto">Asunto:</label>
-      <input type="text" id="asunto" placeholder="Ejemplo: Solicitud de información pública">
+        <label for="nombre">Nombre del solicitante</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Ejemplo: Ciudadano de práctica" required />
 
-      <label for="hechos">Hechos o contexto:</label>
-      <textarea id="hechos" rows="5" placeholder="Describe los hechos de forma clara y respetuosa."></textarea>
+        <label for="tipoDocumento">Tipo de documento</label>
+        <select id="tipoDocumento" name="tipoDocumento" required>
+          <option value="">Seleccione</option>
+          <option value="CC">Cédula de ciudadanía</option>
+          <option value="TI">Tarjeta de identidad</option>
+          <option value="CE">Cédula de extranjería</option>
+          <option value="PAS">Pasaporte</option>
+          <option value="PRACTICA">Documento de práctica</option>
+        </select>
 
-      <label for="solicitud">Solicitud concreta:</label>
-      <textarea id="solicitud" rows="3" placeholder="Indica qué solicitas de manera específica."></textarea>
+        <label for="documento">Número de documento</label>
+        <input id="documento" name="documento" type="text" placeholder="En clase usar 0000000000" required />
 
-      <label for="correo">Correo para notificación:</label>
-      <input type="email" id="correo" placeholder="correo@ejemplo.com">
+        <label for="correo">Correo para recibir respuesta</label>
+        <input id="correo" name="correo" type="email" placeholder="correo_prueba@example.com" required />
 
-      <button type="button" id="btnGenerar">Generar borrador</button>
-      <p id="mensajeBorrador"></p>
+        <label for="tipoPeticion">Tipo de petición</label>
+        <select id="tipoPeticion" name="tipoPeticion" required>
+          <option value="">Seleccione</option>
+          <option value="informacion_publica">Solicitud de información pública</option>
+          <option value="copias">Solicitud de copias</option>
+          <option value="estado_tramite">Solicitud de estado de trámite</option>
+          <option value="orientacion_ruta">Orientación sobre ruta institucional</option>
+        </select>
+
+        <label for="asunto">Asunto</label>
+        <input id="asunto" name="asunto" type="text" placeholder="Ejemplo: Solicitud de información pública" required />
+
+        <label for="hechos">Hechos o contexto</label>
+        <textarea id="hechos" name="hechos" rows="6" placeholder="Describa el contexto de forma clara y respetuosa" required></textarea>
+
+        <label for="solicitud">Solicitud concreta</label>
+        <textarea id="solicitud" name="solicitud" rows="6" placeholder="Indique qué información, copia o respuesta solicita" required></textarea>
+
+        <label for="anexos">Anexos</label>
+        <textarea id="anexos" name="anexos" rows="3" placeholder="Indique si existen anexos. En clase no use documentos reales."></textarea>
+
+        <label class="checkbox">
+          <input type="checkbox" id="aceptaRevision" required />
+          Entiendo que este sistema genera un borrador que debe ser revisado antes de radicarse.
+        </label>
+
+        <button type="button" id="btnVistaPrevia">Generar vista previa local</button>
+        <button type="button" id="btnCopiar">Copiar borrador</button>
+        <button type="submit">Enviar al backend</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Vista previa del borrador</h2>
+      <pre id="vistaPrevia">Complete el formulario y haga clic en "Generar vista previa local".</pre>
+    </section>
+
+    <section>
+      <h2>Resultado del backend</h2>
+      <div id="resultadoBackend">Aún no se ha enviado al backend.</div>
     </section>
   </main>
 
-  <footer>
-    <p>Programadores para la Paz - Módulo 5</p>
-  </footer>
-
-  <script>
-    document.getElementById("btnGenerar").addEventListener("click", function() {
-      const ciudad = document.getElementById("ciudad").value.trim();
-      const entidad = document.getElementById("entidad").value.trim();
-      const asunto = document.getElementById("asunto").value.trim();
-
-      if (!ciudad || !entidad || !asunto) {
-        document.getElementById("mensajeBorrador").textContent = "Completa ciudad, entidad y asunto para continuar.";
-        return;
-      }
-
-      document.getElementById("mensajeBorrador").textContent = "Borrador preparado. Próxima clase: integración con n8n y Google Docs.";
-    });
-  </script>
+  <script src="/js/peticion.js"></script>
 </body>
 </html>
